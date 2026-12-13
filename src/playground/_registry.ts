@@ -1,9 +1,9 @@
 export type RegistryItem = {
     label: string;
     description: string;
-    /** the anthony-toolkits utils it's ported from */
+    // the anthony-toolkits utils it's ported from
     utils: string;
-    /** set once the React version and its demo are in */
+    // set once the React version and its demo are in
     ready?: boolean;
 };
 
@@ -12,7 +12,7 @@ export type RegistryGroup = {
     items: RegistryItem[];
 };
 
-export const registry: RegistryGroup[] = [
+export const _registry: RegistryGroup[] = [
     {
         category: "Animation",
         items: [
