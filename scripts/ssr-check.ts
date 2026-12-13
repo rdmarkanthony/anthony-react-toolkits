@@ -7,57 +7,58 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 
 // props for components that can't render without them, keyed by export name
-const fixtures: Record<string, object> = {};
+const _fixtures: Record<string, object> = {};
 
-const CLIENT_CODE = /\buse[A-Z]\w*\(|\son[A-Z]\w*=\{/;
-const USE_CLIENT = /^\s*["']use client["']/;
+const _clientCode = /\buse[A-Z]\w*\(|\son[A-Z]\w*=\{/;
+const _useClient = /^\s*["']use client["']/;
 
-const errors: string[] = [];
+const _errors: string[] = [];
 
 // function components, plus memo/forwardRef objects
-const isComponent = (name: string, value: unknown) => /^[A-Z]/.test(name) && (typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value));
+const _isComponent = (name: string, value: unknown) => /^[A-Z]/.test(name) && (typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value));
 
 // interactive component files need "use client" at the top
-function checkDirectives(dir: string) {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        const path = join(dir, entry.name);
-        if (entry.isDirectory()) checkDirectives(path);
-        if (!entry.name.endsWith(".tsx")) continue;
+const _checkDirectives = (dir: string) => {
+    for (const _entry of readdirSync(dir, { withFileTypes: true })) {
+        const _path = join(dir, _entry.name);
+        if (_entry.isDirectory()) _checkDirectives(_path);
+        if (!_entry.name.endsWith(".tsx")) continue;
 
-        const code = readFileSync(path, "utf8");
-        if (CLIENT_CODE.test(code) && !USE_CLIENT.test(code)) errors.push(`${path}: uses hooks or event handlers, add "use client" at the top`);
+        const _code = readFileSync(_path, "utf8");
+        if (_clientCode.test(_code) && !_useClient.test(_code)) _errors.push(`${_path}: uses hooks or event handlers, add "use client" at the top`);
     }
-}
+};
 
-async function checkRender() {
-    const server = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
+const _checkRender = async () => {
+    const _server = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 
     try {
-        const library = await server.ssrLoadModule("/src/index.ts");
-        const components = Object.entries(library).filter(([name, value]) => isComponent(name, value));
+        // step 1: load the library, top-level window/document fails here
+        const _library = await _server.ssrLoadModule("/src/index.ts");
+        const _components = Object.entries(_library).filter(([name, value]) => _isComponent(name, value));
+        if (!_components.length) return console.log("no components exported yet");
 
-        for (const [name, component] of components) {
+        // step 2: render each component, window/document during render fails here
+        for (const [_name, _component] of _components) {
             try {
-                renderToString(createElement(component as ComponentType, fixtures[name] ?? {}));
-                console.log(`✓ ${name}`);
+                renderToString(createElement(_component as ComponentType, _fixtures[_name] ?? {}));
+                console.log(`✓ ${_name}`);
             } catch (error) {
-                errors.push(`${name}: ${(error as Error).message}`);
+                _errors.push(`${_name}: ${(error as Error).message}`);
             }
         }
-
-        if (!components.length) console.log("no components exported yet");
     } catch (error) {
-        errors.push(`src/index.ts failed to load: ${(error as Error).message}`);
+        _errors.push(`src/index.ts failed to load: ${(error as Error).message}`);
     } finally {
-        await server.close();
+        await _server.close();
     }
-}
+};
 
-checkDirectives("src/components");
-await checkRender();
+_checkDirectives("src/components");
+await _checkRender();
 
-if (errors.length) {
-    console.error(`\n✗ ssr check failed\n${errors.map((error) => `  ${error}`).join("\n")}`);
+if (_errors.length) {
+    console.error(`\n✗ ssr check failed\n${_errors.map((error) => `  ${error}`).join("\n")}`);
     process.exit(1);
 }
 
