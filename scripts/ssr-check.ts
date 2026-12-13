@@ -17,12 +17,12 @@ const _errors: string[] = [];
 // function components, plus memo/forwardRef objects
 const _isComponent = (name: string, value: unknown) => /^[A-Z]/.test(name) && (typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value));
 
-// interactive component files need "use client" at the top
+// interactive component and hook files need "use client" at the top
 const _checkDirectives = (dir: string) => {
     for (const _entry of readdirSync(dir, { withFileTypes: true })) {
         const _path = join(dir, _entry.name);
         if (_entry.isDirectory()) _checkDirectives(_path);
-        if (!_entry.name.endsWith(".tsx")) continue;
+        if (!/\.tsx?$/.test(_entry.name)) continue;
 
         const _code = readFileSync(_path, "utf8");
         if (_clientCode.test(_code) && !_useClient.test(_code)) _errors.push(`${_path}: uses hooks or event handlers, add "use client" at the top`);
@@ -55,6 +55,7 @@ const _checkRender = async () => {
 };
 
 _checkDirectives("src/components");
+_checkDirectives("src/hooks");
 await _checkRender();
 
 if (_errors.length) {
