@@ -9,7 +9,7 @@ import { MediaQueryDemo } from "./demos/MediaQueryDemo.tsx";
 export type RegistryItem = {
     label: string;
     description: string;
-    // the anthony-toolkits utils it's ported from, plus the hooks it uses
+    // the anthony-toolkits utils to port from and the hooks it uses; once ready, its names in this repo
     utils: string;
     // set once the React version and its demo are in
     ready?: boolean;
@@ -27,9 +27,9 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Hooks",
         items: [
-            { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "_inview", ready: true, demo: InviewDemo },
-            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "_device", ready: true, demo: MediaQueryDemo },
-            { label: "useBreakpoint", description: "Which min-width breakpoint the window is in, updated as it resizes.", utils: "_enquire", ready: true, demo: BreakpointDemo },
+            { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "useInview", ready: true, demo: InviewDemo },
+            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "useMediaQuery", ready: true, demo: MediaQueryDemo },
+            { label: "useBreakpoint", description: "Which min-width breakpoint the window is in, updated as it resizes.", utils: "useBreakpoint", ready: true, demo: BreakpointDemo },
             {
                 label: "useResize · useScroll · useObserveResize",
                 description: "Shared resize, scroll and element-size listeners.",
@@ -43,7 +43,7 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Layout",
         items: [
-            { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "_accordion", ready: true, demo: AccordionDemo },
+            { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "Accordion", ready: true, demo: AccordionDemo },
             { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "_dropdown · useResize · useObserveResize" },
             { label: "Header", description: "Hides on scroll down, shows on scroll up, with a mobile menu that locks the page.", utils: "_header · useScroll · useObserveResize · useMediaQuery" },
             { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator · useObserveResize" },
