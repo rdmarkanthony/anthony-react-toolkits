@@ -9,6 +9,7 @@
         "build": "tsc -b && vite build",
         "preview": "vite preview",
         "typecheck": "tsc -b",
+        "ssr-check": "node --disable-warning=ExperimentalWarning scripts/ssr-check.ts",
         "format": "prettier --write .",
         "preinstall": "npx only-allow pnpm"
     },

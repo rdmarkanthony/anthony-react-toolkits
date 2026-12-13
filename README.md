@@ -13,6 +13,8 @@
    `pnpm dev`
 3. Typecheck and build the playground:
    `pnpm build`
+4. Check the components render on the server:
+   `pnpm ssr-check`
 
 ### Project Structure
 
@@ -29,3 +31,4 @@
 - No `window` / `document` at the top level of a module or during render.
 - Browser-only libraries are imported inside `useEffect`, with a cleanup that destroys them.
 - Interactive components start with `"use client"`.
+- `pnpm ssr-check` checks all three, run it after porting a component.
