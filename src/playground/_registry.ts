@@ -9,7 +9,7 @@ import { MediaQueryDemo } from "./demos/MediaQueryDemo.tsx";
 export type RegistryItem = {
     label: string;
     description: string;
-    // the anthony-toolkits utils it's ported from
+    // the anthony-toolkits utils it's ported from, plus the hooks it uses
     utils: string;
     // set once the React version and its demo are in
     ready?: boolean;
@@ -44,13 +44,13 @@ export const _registry: RegistryGroup[] = [
         category: "Layout",
         items: [
             { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "_accordion", ready: true, demo: AccordionDemo },
-            { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "_dropdown · _event" },
-            { label: "Header", description: "Hides on scroll down, shows on scroll up, with a mobile menu that locks the page.", utils: "_header · _event" },
-            { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator" },
-            { label: "Scroll progress", description: "How far down the page or an article you are, plus a back to top button.", utils: "_scrollProgress · _event" },
-            { label: "Scrollspy", description: "Marks the link of the section on screen, for contents, tabs or dots.", utils: "_scrollSpy · _event" },
+            { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "_dropdown · useResize · useObserveResize" },
+            { label: "Header", description: "Hides on scroll down, shows on scroll up, with a mobile menu that locks the page.", utils: "_header · useScroll · useObserveResize · useMediaQuery" },
+            { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator · useObserveResize" },
+            { label: "Scroll progress", description: "How far down the page or an article you are, plus a back to top button.", utils: "_scrollProgress · useScroll · useResize" },
+            { label: "Scrollspy", description: "Marks the link of the section on screen, for contents, tabs or dots.", utils: "_scrollSpy · useScroll · useResize" },
             { label: "Tabs", description: "Links that switch between content panels, nestable.", utils: "_tabs" },
-            { label: "Tooltip", description: "A small label on hover or focus, or a quick message instead of alert().", utils: "_tooltip" },
+            { label: "Tooltip", description: "A small label on hover or focus, or a quick message instead of alert().", utils: "_tooltip · useResize" },
         ],
     },
     {
@@ -59,27 +59,27 @@ export const _registry: RegistryGroup[] = [
             { label: "Deck slider", description: "A stack of tilted cards, the top one is thrown off and slides back in at the bottom.", utils: "_deckSlider" },
             { label: "Lightbox gallery", description: "Image links open full screen as a gallery, with thumbnails and swipe.", utils: "_lightboxGallery · _lightbox" },
             { label: "Peek slider", description: "A carousel of 1 to 3 cards, with the next one peeking at the edge.", utils: "_peekSlider · Swiper" },
-            { label: "Scrollbar slider", description: "A free-scrolling card row with a bar to drag and arrows over the cards.", utils: "_scrollbarSlider" },
-            { label: "Snap slider", description: "A card row on native scroll snap, no library.", utils: "_snapSlider" },
-            { label: "Comic slider", description: "Goes through comic pages frame by frame, with a frame generator.", utils: "_comicSlider", later: true },
-            { label: "Loop slider", description: "An endless row that moves on scroll, drag or as a marquee.", utils: "_horizontalLoop · GSAP", later: true },
+            { label: "Scrollbar slider", description: "A free-scrolling card row with a bar to drag and arrows over the cards.", utils: "_scrollbarSlider · useObserveResize" },
+            { label: "Snap slider", description: "A card row on native scroll snap, no library.", utils: "_snapSlider · useObserveResize" },
+            { label: "Comic slider", description: "Goes through comic pages frame by frame, with a frame generator.", utils: "_comicSlider · useObserveResize", later: true },
+            { label: "Loop slider", description: "An endless row that moves on scroll, drag or as a marquee.", utils: "_horizontalLoop · GSAP · useScroll · useObserveResize", later: true },
         ],
     },
     {
         category: "Media",
         items: [
-            { label: "Lightbox", description: "Opens any element on the page in a popup, modals stack. Image links open as a gallery.", utils: "_lightbox · _lightboxGallery" },
-            { label: "Video player", description: "MP4 and HLS videos, with muted autoplay backgrounds, pauses the other players.", utils: "_videoPlayer · _media" },
-            { label: "YouTube player", description: "YouTube embeds, with muted autoplay backgrounds, pauses the other players.", utils: "_youtubePlayer · _media" },
+            { label: "Lightbox", description: "Opens any element on the page in a popup, modals stack. Image links open as a gallery.", utils: "_lightbox · _lightboxGallery · useResize" },
+            { label: "Video player", description: "MP4 and HLS videos, with muted autoplay backgrounds, pauses the other players.", utils: "_videoPlayer · _media · useResize" },
+            { label: "YouTube player", description: "YouTube embeds, with muted autoplay backgrounds, pauses the other players.", utils: "_youtubePlayer · _media · useResize" },
         ],
     },
     {
         category: "Animation",
         items: [
-            { label: "Animate", description: "Animate.css effects triggered in view.", utils: "_animate · _inview · _splitText" },
-            { label: "Count up", description: "Stats that count up on screen, prices that count to a new value.", utils: "_countUp · _inview" },
-            { label: "Rolling digit", description: "Odometer digits for a stat on screen or a cart total.", utils: "_rollingDigit · _inview" },
-            { label: "Theme scroller", description: "The page or header takes the theme of the section on screen.", utils: "_themeScroller" },
+            { label: "Animate", description: "Animate.css effects triggered in view.", utils: "_animate · useInview · _splitText" },
+            { label: "Count up", description: "Stats that count up on screen, prices that count to a new value.", utils: "_countUp · useInview" },
+            { label: "Rolling digit", description: "Odometer digits for a stat on screen or a cart total.", utils: "_rollingDigit · useInview · useResize" },
+            { label: "Theme scroller", description: "The page or header takes the theme of the section on screen.", utils: "_themeScroller · useScroll · useResize · useObserveResize" },
             { label: "Cursor bubble", description: "A dot that trails the mouse, grows over big type and shows labels.", utils: "_cursorBubble", later: true },
         ],
     },
@@ -89,11 +89,11 @@ export const _registry: RegistryGroup[] = [
             {
                 label: "Parallax scroller",
                 description: "Scroll-driven sections: background wash, card stack, horizontal scroll, image expand, stacking columns, text reveal and text wave.",
-                utils: "_parallax",
+                utils: "_parallax · useScroll · useResize · useObserveResize",
             },
-            { label: "Parallax background", description: "Backgrounds and floating elements that move slower than the page.", utils: "_parallax" },
+            { label: "Parallax background", description: "Backgrounds and floating elements that move slower than the page.", utils: "_parallax · useScroll · useResize · useObserveResize" },
             { label: "Smooth scroll", description: "Lenis smooths the page scroll, scroll animations follow it.", utils: "_smoothScroll · _parallax", later: true },
-            { label: "Canvas image sequence", description: "Scrub through image frames on a canvas as you scroll.", utils: "_canvasBanner · _parallax", later: true },
+            { label: "Canvas image sequence", description: "Scrub through image frames on a canvas as you scroll.", utils: "_canvasBanner · _parallax · useObserveResize", later: true },
             { label: "Video intro", description: "Sticky video whose cover fades in, then titles step in on scroll.", utils: "_parallax · _hlsVideo", later: true },
         ],
     },
@@ -110,7 +110,7 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Text effects",
         items: [
-            { label: "Highlight", description: "A marker color grows behind a few words as they come into view.", utils: "_animate · _inview" },
+            { label: "Highlight", description: "A marker color grows behind a few words as they come into view.", utils: "_animate · useInview" },
             { label: "Blur reveal", description: "Words come in from blurred to sharp as a title scrolls into view.", utils: "_animate · _splitText", later: true },
             { label: "Hover marquee", description: "A link whose label turns into an endless row while hovered.", utils: "_horizontalLoop · GSAP", later: true },
             { label: "Line reveal", description: "Title words slide up from behind each line's mask as they come into view.", utils: "_animate · _splitText", later: true },
@@ -118,7 +118,7 @@ export const _registry: RegistryGroup[] = [
             { label: "Split hover", description: "The word splits at the middle, the halves slide apart and a copy opens.", utils: "CSS only", later: true },
             { label: "Text roll", description: "Link and button text that rolls up on hover, a copy coming in from below.", utils: "_textRoll", later: true },
             { label: "Typing animation", description: "Types and erases lines, with styled parts and a steady cursor.", utils: "_typing", later: true },
-            { label: "Weight hover", description: "Letters near the mouse get bolder, a wave that follows the cursor.", utils: "_weightHover", later: true },
+            { label: "Weight hover", description: "Letters near the mouse get bolder, a wave that follows the cursor.", utils: "_weightHover · useScroll · useObserveResize", later: true },
             { label: "Weight pop", description: "On hover the letters pop bolder one after another, then settle back.", utils: "_weightPop", later: true },
         ],
     },
@@ -148,7 +148,7 @@ export const _registry: RegistryGroup[] = [
             {
                 label: "Three background",
                 description: "One canvas with an effect prop: blobs, glow, particles, reveal, dot grid or grain text, lazy loaded.",
-                utils: "_threeBackground · _threeBlobs · _threeGlow · _threeParticles · _threeReveal · _threeDotGrid · _threeText",
+                utils: "_threeBackground · _threeBlobs · _threeGlow · _threeParticles · _threeReveal · _threeDotGrid · _threeText · useInview · useScroll · useObserveResize",
                 later: true,
             },
             {
