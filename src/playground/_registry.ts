@@ -1,3 +1,9 @@
+import type { ComponentType } from "react";
+import { EventDemo } from "./demos/EventDemo.tsx";
+import { FilterDemo } from "./demos/FilterDemo.tsx";
+import { InviewDemo } from "./demos/InviewDemo.tsx";
+import { MediaQueryDemo } from "./demos/MediaQueryDemo.tsx";
+
 export type RegistryItem = {
     label: string;
     description: string;
@@ -5,6 +11,7 @@ export type RegistryItem = {
     utils: string;
     // set once the React version and its demo are in
     ready?: boolean;
+    demo?: ComponentType;
     // nice to have, heavy or niche: after the port-first ones
     later?: boolean;
 };
@@ -18,10 +25,16 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Hooks",
         items: [
-            { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "_inview" },
-            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "_enquire · _device" },
-            { label: "useResize · useScroll", description: "Shared resize, scroll and element-size listeners.", utils: "_event" },
-            { label: "Filter", description: "Live search for a list, a plain function in lib.", utils: "_filter" },
+            { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "_inview", ready: true, demo: InviewDemo },
+            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "_enquire · _device", ready: true, demo: MediaQueryDemo },
+            {
+                label: "useResize · useScroll · useObserveResize",
+                description: "Shared resize, scroll and element-size listeners.",
+                utils: "_event",
+                ready: true,
+                demo: EventDemo,
+            },
+            { label: "Filter", description: "Live search for a list, a plain function in lib.", utils: "_filter", ready: true, demo: FilterDemo },
         ],
     },
     {
