@@ -7,7 +7,7 @@ import { useLatest } from "./useLatest.ts";
 
 type UseInviewOptions = {
     once?: boolean;
-    // 0 to 1, how much of it shows first
+    /** 0 to 1, how much of it shows first */
     ratio?: number;
     rootMargin?: string;
     delay?: number;

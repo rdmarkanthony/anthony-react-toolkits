@@ -11,7 +11,7 @@ type AccordionProps = ComponentProps<"div"> & {
     closeOthers?: boolean;
     openFirst?: boolean;
     duration?: number;
-    // after the animation
+    /** after the animation */
     onOpen?: (index: number) => void;
     onClose?: (index: number) => void;
 };
