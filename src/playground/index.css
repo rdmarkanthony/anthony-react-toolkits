@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+/* kit-* colors: the playground frame only, demos use plain Tailwind colors */
+@theme {
+    --color-kit-bg: #ffffff;
+    --color-kit-surface: #f5f4ef;
+    --color-kit-line: #dddbd2;
+    --color-kit-text: #111113;
+    --color-kit-muted: #65656d;
+    --color-kit-accent: #5b8fe0;
+    --color-kit-accent-ink: #0c0c0e;
+
+    --font-sans: "DM Sans", Arial, Helvetica, sans-serif;
+    --font-display: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-kit-bg text-kit-text antialiased;
+    }
+
+    ::selection {
+        @apply bg-kit-accent text-kit-accent-ink;
+    }
+}
