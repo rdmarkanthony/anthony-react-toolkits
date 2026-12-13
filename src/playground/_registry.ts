@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { AccordionDemo } from "./demos/AccordionDemo.tsx";
+import { BreakpointDemo } from "./demos/BreakpointDemo.tsx";
 import { EventDemo } from "./demos/EventDemo.tsx";
 import { FilterDemo } from "./demos/FilterDemo.tsx";
 import { InviewDemo } from "./demos/InviewDemo.tsx";
@@ -27,7 +28,8 @@ export const _registry: RegistryGroup[] = [
         category: "Hooks",
         items: [
             { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "_inview", ready: true, demo: InviewDemo },
-            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "_enquire · _device", ready: true, demo: MediaQueryDemo },
+            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "_device", ready: true, demo: MediaQueryDemo },
+            { label: "useBreakpoint", description: "Which min-width breakpoint the window is in, updated as it resizes.", utils: "_enquire", ready: true, demo: BreakpointDemo },
             {
                 label: "useResize · useScroll · useObserveResize",
                 description: "Shared resize, scroll and element-size listeners.",

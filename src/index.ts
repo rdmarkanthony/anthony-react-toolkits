@@ -5,6 +5,7 @@ export { _filter } from "./lib/_filter.ts";
 
 export { Accordion, AccordionItem } from "./components/accordion/Accordion.tsx";
 
+export { useBreakpoint } from "./hooks/useBreakpoint.ts";
 export { useInview } from "./hooks/useInview.ts";
 export { useMediaQuery } from "./hooks/useMediaQuery.ts";
 export { useObserveResize } from "./hooks/useObserveResize.ts";
