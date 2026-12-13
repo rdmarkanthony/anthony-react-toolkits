@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { AccordionDemo } from "./demos/AccordionDemo.tsx";
 import { EventDemo } from "./demos/EventDemo.tsx";
 import { FilterDemo } from "./demos/FilterDemo.tsx";
 import { InviewDemo } from "./demos/InviewDemo.tsx";
@@ -40,7 +41,7 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Layout",
         items: [
-            { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, also as chat bubbles.", utils: "_accordion" },
+            { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "_accordion", ready: true, demo: AccordionDemo },
             { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "_dropdown · _event" },
             { label: "Header", description: "Hides on scroll down, shows on scroll up, with a mobile menu that locks the page.", utils: "_header · _event" },
             { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator" },
