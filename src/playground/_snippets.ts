@@ -37,4 +37,15 @@ const _results = _filter.list(items, _query, (item) => item.title);
         <p className="pb-5">Answer 2</p>
     </AccordionItem>
 </Accordion>`,
+
+    tabs: `<Tabs defaultActive={1} onChange={(index) => console.log(index)}>
+    <TabList className="flex gap-1" aria-label="Plans">
+        <Tab className="aria-selected:bg-neutral-950 aria-selected:text-white">Tab 1</Tab>
+        <Tab className="aria-selected:bg-neutral-950 aria-selected:text-white">Tab 2</Tab>
+    </TabList>
+    <TabPanels>
+        <TabPanel>Content 1</TabPanel>
+        <TabPanel id="tab2">Content 2, /page/#tab2 opens it</TabPanel>
+    </TabPanels>
+</Tabs>`,
 };

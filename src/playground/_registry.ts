@@ -5,6 +5,7 @@ import { EventDemo } from "./demos/EventDemo.tsx";
 import { FilterDemo } from "./demos/FilterDemo.tsx";
 import { InviewDemo } from "./demos/InviewDemo.tsx";
 import { MediaQueryDemo } from "./demos/MediaQueryDemo.tsx";
+import { TabsDemo } from "./demos/TabsDemo.tsx";
 import { _snippets } from "./_snippets.ts";
 
 export type RegistryItem = {
@@ -52,7 +53,7 @@ export const _registry: RegistryGroup[] = [
             { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator · useObserveResize" },
             { label: "Scroll progress", description: "How far down the page or an article you are, plus a back to top button.", utils: "_scrollProgress · useScroll · useResize" },
             { label: "Scrollspy", description: "Marks the link of the section on screen, for contents, tabs or dots.", utils: "_scrollSpy · useScroll · useResize" },
-            { label: "Tabs", description: "Links that switch between content panels, nestable.", utils: "_tabs" },
+            { label: "Tabs", description: "Buttons that switch between content panels, nestable.", utils: "Tabs", ready: true, demo: TabsDemo, snippet: _snippets.tabs },
             { label: "Tooltip", description: "A small label on hover or focus, or a quick message instead of alert().", utils: "_tooltip · useResize" },
         ],
     },
