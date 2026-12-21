@@ -1,0 +1,40 @@
+// short usage for each ported card
+export const _snippets = {
+    useInview: `const { ref, visible } = useInview({ once: false, ratio: 0.5 });
+
+<div ref={ref} className={visible ? "opacity-100" : "opacity-0"} />`,
+
+    useMediaQuery: `const _desktop = useMediaQuery("(min-width: 768px)");
+
+{_desktop && <p>768px and up</p>}`,
+
+    useBreakpoint: `const _breakpoint = useBreakpoint([0, 768, 1024]);
+
+{_breakpoint === 768 && <p>768 to 1023px</p>}`,
+
+    event: `useResize((state) => {
+    if (state === "after") console.log(window.innerWidth);
+});
+
+useScroll(() => console.log(window.scrollY));
+
+const _ref = useObserveResize<HTMLDivElement>((element) => {
+    console.log(element.offsetHeight);
+});
+
+<div ref={_ref} />`,
+
+    filter: `const [_query, _setQuery] = useState("");
+const _results = _filter.list(items, _query, (item) => item.title);
+
+<input value={_query} onChange={(e) => _setQuery(e.target.value)} />`,
+
+    accordion: `<Accordion closeOthers={false} onOpen={(index) => console.log(index)}>
+    <AccordionItem title="Question 1">
+        <p className="pb-5">Answer 1</p>
+    </AccordionItem>
+    <AccordionItem title="Question 2">
+        <p className="pb-5">Answer 2</p>
+    </AccordionItem>
+</Accordion>`,
+};

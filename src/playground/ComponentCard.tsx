@@ -1,7 +1,7 @@
 import { _cx } from "../lib/_cx.ts";
 import type { RegistryItem } from "./_registry.ts";
 
-export function ComponentCard({ label, description, utils, ready = false, later = false, demo: Demo }: RegistryItem) {
+export function ComponentCard({ label, description, utils, ready = false, later = false, demo: Demo, snippet }: RegistryItem) {
     return (
         <li className={_cx("flex flex-col rounded-3xl border border-kit-line p-6 md:p-8", !ready && "border-dashed")}>
             <div className="mb-2 flex items-start justify-between gap-2">
@@ -13,6 +13,11 @@ export function ComponentCard({ label, description, utils, ready = false, later 
                 <div className="mb-6 rounded-2xl bg-kit-surface p-3">
                     <Demo />
                 </div>
+            )}
+            {snippet && (
+                <pre className="mb-6 rounded-2xl bg-kit-text p-4 font-mono text-xs leading-relaxed wrap-anywhere whitespace-pre-wrap text-kit-surface">
+                    <code>{snippet}</code>
+                </pre>
             )}
             <ul className="flex flex-wrap gap-2">
                 {utils.split(" · ").map((util) => (

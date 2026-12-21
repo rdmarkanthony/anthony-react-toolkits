@@ -5,6 +5,7 @@ import { EventDemo } from "./demos/EventDemo.tsx";
 import { FilterDemo } from "./demos/FilterDemo.tsx";
 import { InviewDemo } from "./demos/InviewDemo.tsx";
 import { MediaQueryDemo } from "./demos/MediaQueryDemo.tsx";
+import { _snippets } from "./_snippets.ts";
 
 export type RegistryItem = {
     label: string;
@@ -14,6 +15,7 @@ export type RegistryItem = {
     // set once the React version and its demo are in
     ready?: boolean;
     demo?: ComponentType;
+    snippet?: string;
     // nice to have, heavy or niche: after the port-first ones
     later?: boolean;
 };
@@ -27,23 +29,24 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Hooks",
         items: [
-            { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "useInview", ready: true, demo: InviewDemo },
-            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "useMediaQuery", ready: true, demo: MediaQueryDemo },
-            { label: "useBreakpoint", description: "Which min-width breakpoint the window is in, updated as it resizes.", utils: "useBreakpoint", ready: true, demo: BreakpointDemo },
+            { label: "useInview", description: "Know when an element scrolls into or out of view.", utils: "useInview", ready: true, demo: InviewDemo, snippet: _snippets.useInview },
+            { label: "useMediaQuery", description: "Match a breakpoint, touch or hover, updated as the window changes.", utils: "useMediaQuery", ready: true, demo: MediaQueryDemo, snippet: _snippets.useMediaQuery },
+            { label: "useBreakpoint", description: "Which min-width breakpoint the window is in, updated as it resizes.", utils: "useBreakpoint", ready: true, demo: BreakpointDemo, snippet: _snippets.useBreakpoint },
             {
                 label: "useResize · useScroll · useObserveResize",
                 description: "Shared resize, scroll and element-size listeners.",
                 utils: "_event",
                 ready: true,
                 demo: EventDemo,
+                snippet: _snippets.event,
             },
-            { label: "Filter", description: "Live search for a list, a plain function in lib.", utils: "_filter", ready: true, demo: FilterDemo },
+            { label: "Filter", description: "Live search for a list, a plain function in lib.", utils: "_filter", ready: true, demo: FilterDemo, snippet: _snippets.filter },
         ],
     },
     {
         category: "Layout",
         items: [
-            { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "Accordion", ready: true, demo: AccordionDemo },
+            { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "Accordion", ready: true, demo: AccordionDemo, snippet: _snippets.accordion },
             { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "_dropdown · useResize · useObserveResize" },
             { label: "Header", description: "Hides on scroll down, shows on scroll up, with a mobile menu that locks the page.", utils: "_header · useScroll · useObserveResize · useMediaQuery" },
             { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator · useObserveResize" },
