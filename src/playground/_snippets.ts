@@ -70,4 +70,27 @@ const _results = _filter.list(items, _query, (item) => item.title);
     </ul>
     <DropdownPanel id="shop" className="invisible absolute inset-x-0 top-full data-open:visible">Links</DropdownPanel>
 </Dropdown>`,
+
+    lightbox: `const [_open, _setOpen] = useState(false);
+
+<button onClick={() => _setOpen(true)}>Open</button>
+
+<Lightbox
+    open={_open}
+    onClose={() => _setOpen(false)}
+    aria-label="Plans"
+    className="max-w-3xl rounded-2xl bg-white p-12"
+>
+    Content
+    <LightboxClose>Done</LightboxClose>
+</Lightbox>
+
+// opens on top, no X or Escape, so it needs a LightboxClose
+<Lightbox modal open={_modal} onClose={() => _setModal(false)} aria-label="Confirm">
+    <LightboxClose>Back</LightboxClose>
+    <LightboxClose all>Close all</LightboxClose>
+</Lightbox>
+
+// the X on the content's corner, animation: zoom, fade, fadeUp or none
+<Lightbox close="inside" animation="fadeUp" ... />`,
 };

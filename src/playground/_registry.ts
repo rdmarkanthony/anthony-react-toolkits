@@ -5,6 +5,7 @@ import { DropdownDemo } from "./demos/DropdownDemo.tsx";
 import { EventDemo } from "./demos/EventDemo.tsx";
 import { FilterDemo } from "./demos/FilterDemo.tsx";
 import { InviewDemo } from "./demos/InviewDemo.tsx";
+import { LightboxDemo } from "./demos/LightboxDemo.tsx";
 import { MediaQueryDemo } from "./demos/MediaQueryDemo.tsx";
 import { TabsDemo } from "./demos/TabsDemo.tsx";
 import { _snippets } from "./_snippets.ts";
@@ -62,7 +63,7 @@ export const _registry: RegistryGroup[] = [
         category: "Sliders",
         items: [
             { label: "Deck slider", description: "A stack of tilted cards, the top one is thrown off and slides back in at the bottom.", utils: "_deckSlider" },
-            { label: "Lightbox gallery", description: "Image links open full screen as a gallery, with thumbnails and swipe.", utils: "_lightboxGallery · _lightbox" },
+            { label: "Lightbox gallery", description: "Image links open full screen as a gallery, with thumbnails and swipe.", utils: "_lightboxGallery · Lightbox" },
             { label: "Peek slider", description: "A carousel of 1 to 3 cards, with the next one peeking at the edge.", utils: "_peekSlider · Swiper" },
             { label: "Scrollbar slider", description: "A free-scrolling card row with a bar to drag and arrows over the cards.", utils: "_scrollbarSlider · useObserveResize" },
             { label: "Snap slider", description: "A card row on native scroll snap, no library.", utils: "_snapSlider · useObserveResize" },
@@ -73,7 +74,7 @@ export const _registry: RegistryGroup[] = [
     {
         category: "Media",
         items: [
-            { label: "Lightbox", description: "Opens any element on the page in a popup, modals stack. Image links open as a gallery.", utils: "_lightbox · _lightboxGallery · useResize" },
+            { label: "Lightbox", description: "Opens any content in a popup over the page, one replaces another, modals stack.", utils: "Lightbox", ready: true, demo: LightboxDemo, snippet: _snippets.lightbox },
             { label: "Video player", description: "MP4 and HLS videos, with muted autoplay backgrounds, pauses the other players.", utils: "_videoPlayer · _media · useResize" },
             { label: "YouTube player", description: "YouTube embeds, with muted autoplay backgrounds, pauses the other players.", utils: "_youtubePlayer · _media · useResize" },
         ],
