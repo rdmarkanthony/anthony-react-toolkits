@@ -1,4 +1,5 @@
 import { _cx } from "../lib/_cx.ts";
+import { CodeSnippet } from "./CodeSnippet.tsx";
 import type { RegistryItem } from "./_registry.ts";
 
 export function ComponentCard({ label, description, utils, ready = false, later = false, demo: Demo, snippet }: RegistryItem) {
@@ -14,11 +15,7 @@ export function ComponentCard({ label, description, utils, ready = false, later 
                     <Demo />
                 </div>
             )}
-            {snippet && (
-                <pre className="mb-6 overflow-x-auto rounded-2xl border border-kit-line bg-kit-surface p-5 text-sm leading-relaxed">
-                    <code>{snippet}</code>
-                </pre>
-            )}
+            {snippet && <CodeSnippet code={snippet} />}
             <ul className="mt-auto flex flex-wrap gap-2">
                 {utils.split(" · ").map((util) => (
                     <li key={util} className="rounded-full border border-kit-line px-3 py-1 font-mono text-xs text-kit-muted">
