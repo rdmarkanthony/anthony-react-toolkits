@@ -4,6 +4,7 @@ export { _event, type ResizeState } from "./lib/_event.ts";
 export { _filter } from "./lib/_filter.ts";
 
 export { Accordion, AccordionItem } from "./components/accordion/Accordion.tsx";
+export { Dropdown, DropdownClose, DropdownItem, DropdownPanel, DropdownToggle } from "./components/dropdown/Dropdown.tsx";
 export { Tab, TabList, TabPanel, TabPanels, Tabs } from "./components/tabs/Tabs.tsx";
 
 export { useBreakpoint } from "./hooks/useBreakpoint.ts";

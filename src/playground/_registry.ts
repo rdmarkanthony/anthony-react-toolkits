@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { AccordionDemo } from "./demos/AccordionDemo.tsx";
 import { BreakpointDemo } from "./demos/BreakpointDemo.tsx";
+import { DropdownDemo } from "./demos/DropdownDemo.tsx";
 import { EventDemo } from "./demos/EventDemo.tsx";
 import { FilterDemo } from "./demos/FilterDemo.tsx";
 import { InviewDemo } from "./demos/InviewDemo.tsx";
@@ -48,7 +49,7 @@ export const _registry: RegistryGroup[] = [
         category: "Layout",
         items: [
             { label: "Accordion", description: "Titles that open and close their content in place, for FAQs, nestable.", utils: "Accordion", ready: true, demo: AccordionDemo, snippet: _snippets.accordion },
-            { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "_dropdown · useResize · useObserveResize" },
+            { label: "Dropdown", description: "Menus and mega menus on hover, click or keyboard, your own animation in CSS.", utils: "Dropdown", ready: true, demo: DropdownDemo, snippet: _snippets.dropdown },
             { label: "Header", description: "Hides on scroll down, shows on scroll up, with a mobile menu that locks the page.", utils: "_header · useScroll · useObserveResize · useMediaQuery" },
             { label: "Hover indicator", description: "A background or line that slides to the hovered or selected item.", utils: "_hoverIndicator · useObserveResize" },
             { label: "Scroll progress", description: "How far down the page or an article you are, plus a back to top button.", utils: "_scrollProgress · useScroll · useResize" },
