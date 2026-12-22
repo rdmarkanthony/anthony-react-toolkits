@@ -15,9 +15,9 @@ function Row({ label, query }: { label: string; query: string }) {
     return (
         <li className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="text-sm">
-                {label} <code className="block font-mono text-xs text-neutral-400">{query}</code>
+                {label} <code className="block font-mono text-xs text-neutral-500">{query}</code>
             </span>
-            <span className={_cx("rounded-full px-2.5 py-0.5 font-mono text-xs", _matches ? "bg-emerald-100 text-emerald-700" : "bg-neutral-100 text-neutral-500")}>{String(_matches)}</span>
+            <span className={_cx("rounded-full px-2.5 py-0.5 font-mono text-xs", _matches ? "bg-blue-50 text-blue-700" : "bg-neutral-100 text-neutral-500")}>{String(_matches)}</span>
         </li>
     );
 }

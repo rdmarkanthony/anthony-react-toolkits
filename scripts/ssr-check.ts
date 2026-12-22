@@ -30,7 +30,8 @@ const _checkDirectives = (dir: string) => {
 };
 
 const _checkRender = async () => {
-    const _server = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
+    // own cache, sharing it breaks a running dev server
+    const _server = await createServer({ cacheDir: "node_modules/.vite-ssr-check", server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 
     try {
         // step 1: load the library, top-level window/document fails here

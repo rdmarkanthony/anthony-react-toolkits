@@ -53,13 +53,13 @@ export function Accordion({ closeOthers = true, openFirst = true, duration = 300
 
     return (
         <div {...props}>
-            <_AccordionContext value={_context}>
+            <_AccordionContext.Provider value={_context}>
                 {Children.toArray(children).map((child, index) => (
-                    <_IndexContext key={isValidElement(child) ? child.key : index} value={index}>
+                    <_IndexContext.Provider key={isValidElement(child) ? child.key : index} value={index}>
                         {child}
-                    </_IndexContext>
+                    </_IndexContext.Provider>
                 ))}
-            </_AccordionContext>
+            </_AccordionContext.Provider>
         </div>
     );
 }

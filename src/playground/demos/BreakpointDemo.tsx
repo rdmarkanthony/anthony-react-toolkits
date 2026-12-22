@@ -10,7 +10,7 @@ export function BreakpointDemo() {
     return (
         <ul className="flex flex-wrap gap-2 rounded-xl bg-white p-4">
             {_breakpoints.map((width) => (
-                <li key={width} className={_cx("rounded-full px-3 py-1 font-mono text-xs", width === _breakpoint ? "bg-emerald-100 text-emerald-700" : "bg-neutral-100 text-neutral-500")}>
+                <li key={width} className={_cx("rounded-full px-3 py-1 font-mono text-xs", width === _breakpoint ? "bg-blue-50 text-blue-700" : "bg-neutral-100 text-neutral-500")}>
                     {width}px
                 </li>
             ))}
