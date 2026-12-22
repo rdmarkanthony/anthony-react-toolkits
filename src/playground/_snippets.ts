@@ -40,8 +40,8 @@ const _results = _filter.list(items, _query, (item) => item.title);
 
     tabs: `<Tabs defaultActive={1} onChange={(index) => console.log(index)}>
     <TabList className="flex gap-1" aria-label="Plans">
-        <Tab className="aria-selected:bg-neutral-950 aria-selected:text-white">Tab 1</Tab>
-        <Tab className="aria-selected:bg-neutral-950 aria-selected:text-white">Tab 2</Tab>
+        <Tab className="aria-selected:bg-blue-600 aria-selected:text-white">Tab 1</Tab>
+        <Tab className="aria-selected:bg-blue-600 aria-selected:text-white">Tab 2</Tab>
     </TabList>
     <TabPanels>
         <TabPanel>Content 1</TabPanel>

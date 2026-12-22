@@ -92,7 +92,7 @@ export function DropdownDemo() {
                             <DropdownItem key={menu.name}>
                                 <DropdownToggle className={`flex w-full cursor-pointer items-center justify-between py-2 text-xl font-medium ${_back}`}>
                                     {menu.name}
-                                    <_Chevron className="size-5 text-neutral-400" d="m9 6 6 6-6 6" />
+                                    <_Chevron className="size-5 text-neutral-500" d="m9 6 6 6-6 6" />
                                 </DropdownToggle>
                                 <DropdownPanel className="invisible absolute inset-0 translate-x-full bg-white pt-3 transition-[translate,visibility] duration-500 ease-out-expo data-open:visible data-open:translate-x-0">
                                     <DropdownClose className="flex cursor-pointer items-center gap-1 py-1 text-sm text-neutral-500">

@@ -9,7 +9,7 @@ const _plans = [
     { name: "Studio", text: "Each tab opens the panel in the same position." },
 ];
 
-const _tab = "cursor-pointer rounded-lg border border-neutral-200 px-3 py-1.5 text-sm transition-colors duration-200 hover:bg-neutral-100 aria-selected:border-neutral-950 aria-selected:bg-neutral-950 aria-selected:text-white";
+const _tab = "cursor-pointer rounded-lg border border-neutral-200 px-3 py-1.5 text-sm transition-colors duration-200 hover:bg-neutral-100 aria-selected:border-blue-600 aria-selected:bg-blue-600 aria-selected:text-white";
 const _label = "border-b border-neutral-100 py-2.5 font-mono text-xs text-neutral-500";
 const _text = "text-sm text-neutral-500";
 

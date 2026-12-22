@@ -4,8 +4,8 @@
 /* kit-* colors: the playground frame only, demos use plain Tailwind colors */
 @theme {
     --color-kit-bg: #ffffff;
-    --color-kit-surface: #f5f4ef;
-    --color-kit-line: #dddbd2;
+    --color-kit-surface: var(--color-neutral-100);
+    --color-kit-line: var(--color-neutral-200);
     --color-kit-text: #111113;
     --color-kit-muted: #65656d;
     --color-kit-accent: #5b8fe0;

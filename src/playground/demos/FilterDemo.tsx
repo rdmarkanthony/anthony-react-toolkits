@@ -22,12 +22,12 @@ export function FilterDemo() {
                 value={_query}
                 onChange={(e) => _setQuery(e.target.value)}
                 placeholder="Search"
-                className="mb-3 w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
+                className="mb-3 w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-blue-600"
             />
             <div className="h-40 space-y-3 overflow-y-auto text-sm">
                 {_results.map((group) => (
                     <div key={group.title}>
-                        <p className="mb-1 text-xs font-medium tracking-wide text-neutral-400 uppercase">{group.title}</p>
+                        <p className="mb-1 text-xs font-medium tracking-wide text-neutral-500 uppercase">{group.title}</p>
                         <ul>
                             {group.items.map((item) => (
                                 <li key={item}>{item}</li>
@@ -35,7 +35,7 @@ export function FilterDemo() {
                         </ul>
                     </div>
                 ))}
-                {!_results.length && <p className="text-neutral-400">No match for “{_query}”</p>}
+                {!_results.length && <p className="text-neutral-500">No match for “{_query}”</p>}
             </div>
         </div>
     );
